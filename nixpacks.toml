@@ -1,0 +1,26 @@
+# Nixpacks builds the monorepo: install root + server + client deps,
+# build client (Vite) and server (tsc), then start the server which
+# also serves client/dist.
+
+[variables]
+# Make sure devDependencies (tsc, vite, tailwind, etc) are available during build.
+NPM_CONFIG_PRODUCTION = "false"
+
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[phases.install]
+cmds = [
+  "npm install",
+  "npm --prefix server install --include=dev",
+  "npm --prefix client install --include=dev"
+]
+
+[phases.build]
+cmds = [
+  "npm --prefix client run build",
+  "npm --prefix server run build"
+]
+
+[start]
+cmd = "npm --prefix server run start"

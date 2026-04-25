@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { SessionTimer } from "../components/SessionTimer";
 import { AudioModeCard } from "../components/AudioModeCard";
 import { MusicPlayer } from "../components/MusicPlayer";
+import { LectureFocusPlayer } from "../components/LectureFocusPlayer";
 import { api } from "../lib/api";
 import type { ParsedCommitment, Seed } from "../types";
 import { useAudioEnv } from "../hooks/useAudioEnv";
@@ -168,6 +169,7 @@ export function Focus() {
         </div>
 
         <div className="space-y-4">
+          <LectureFocusPlayer compact />
           <AudioModeCard
             status={audioEnv.state.status}
             result={audioEnv.state.result}

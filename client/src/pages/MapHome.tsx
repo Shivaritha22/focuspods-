@@ -25,6 +25,12 @@ export function MapHome() {
           </p>
         </div>
         <div className="flex items-center gap-3">
+          <Link
+            to="/tools"
+            className="rounded-full bg-bark text-dawn px-3 py-1.5 text-xs font-medium hover:bg-bark/85 transition"
+          >
+            🎧 Lecture focus tool
+          </Link>
           <span className="text-sm text-bark/70">
             Hi, <span className="font-medium text-bark">{user?.displayName}</span>
           </span>

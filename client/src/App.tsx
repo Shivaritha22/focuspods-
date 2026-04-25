@@ -3,6 +3,7 @@ import { Login } from "./pages/Login";
 import { MapHome } from "./pages/MapHome";
 import { Grove } from "./pages/Grove";
 import { Focus } from "./pages/Focus";
+import { Tools } from "./pages/Tools";
 import { useAuth } from "./hooks/useAuth";
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -37,6 +38,14 @@ export default function App() {
         element={
           <Protected>
             <Focus />
+          </Protected>
+        }
+      />
+      <Route
+        path="/tools"
+        element={
+          <Protected>
+            <Tools />
           </Protected>
         }
       />
